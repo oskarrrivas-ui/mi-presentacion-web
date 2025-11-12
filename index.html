@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oskar Ruiz - Perfil Profesional</title>
+    <title>Oskar Ruin - Perfil Profesional</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -70,20 +70,68 @@
         }
         .gallery {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 15px;
             margin-top: 20px;
         }
-        .gallery img {
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+        }
+        .gallery-item img {
             width: 100%;
             height: 150px;
             object-fit: cover;
             border-radius: 5px;
             transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
         }
-        .gallery img:hover {
+        .gallery-item:hover img {
             transform: scale(1.05);
             box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        .gallery-item::after {
+            content: attr(data-alt);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            text-align: center;
+            padding: 5px 0;
+            font-size: 0.9em;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+        #image-viewer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        #image-viewer img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 5px;
+        }
+        #image-viewer .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: #fff;
+            cursor: pointer;
         }
         .footer {
             text-align: center;
@@ -100,20 +148,68 @@
         .footer a:hover {
             text-decoration: underline;
         }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 15px;
+                padding: 15px;
+            }
+            .profile-pic {
+                width: 120px;
+                height: 120px;
+            }
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .header h2 {
+                font-size: 1.1em;
+            }
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 15px;
+            }
+            .container {
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .profile-pic {
+                width: 100px;
+                height: 100px;
+            }
+            .header h1 {
+                font-size: 1.5em;
+            }
+            .header h2 {
+                font-size: 1em;
+            }
+            .section p, .section ul {
+                padding-left: 15px;
+            }
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+        }
     </style>
 </head>
 <body>
 
     <div class="container">
         <header class="header">
-            <img src="img/foto_perfil.jpg" alt="Foto de Oskar Ruiz" class="profile-pic">
-            <h1>Oskar Ruiz</h1>
+            <img src="img/foto_perfil.jpg" alt="Foto de Oskar Ruin" class="profile-pic">
+            <h1>Oskar Ruin</h1>
             <h2>Director del Instituto Granadino de Computación Cuántica asistida por IA</h2>
         </header>
 
         <section class="section">
             <h3>Biografía</h3>
-            <p>El Dr. Oskar Ruiz es una de las figuras más influyentes en la confluencia de la Inteligencia Artificial y la Computación Cuántica. Su trabajo pionero en algoritmos de optimización cuántica y redes neuronales tensoriales ha sentado las bases para la próxima generación de supercomputación. Considerado un "arquitecto de la nueva realidad computacional", su visión trasciende la teoría para materializarse en aplicaciones que redefinen los límites de la ciencia y la tecnología.</p>
+            <p>El Dr. Oskar Ruin es una de las figuras más influyentes en la confluencia de la Inteligencia Artificial y la Computación Cuántica. Su trabajo pionero en algoritmos de optimización cuántica y redes neuronales tensoriales ha sentado las bases para la próxima generación de supercomputación. Considerado un "arquitecto de la nueva realidad computacional", su visión trasciende la teoría para materializarse en aplicaciones que redefinen los límites de la ciencia y la tecnología.</p>
         </section>
 
         <section class="section">
@@ -138,20 +234,47 @@
         <section class="section">
             <h3>Lugares de Inspiración y Trabajo</h3>
             <div class="gallery">
-                <img src="img/cambridge.jpg" alt="Universidad de Cambridge">
-                <img src="img/ETH.jpg" alt="ETH Zürich">
-                <img src="img/Caltech.jpg" alt="Caltech">
-                <img src="img/Estacion_espacial.jpg" alt="Estación Espacial Internacional">
+                <div class="gallery-item" data-alt="Universidad de Cambridge">
+                    <img src="img/cambridge.jpg" alt="Universidad de Cambridge" onclick="openImageViewer(this.src)">
+                </div>
+                <div class="gallery-item" data-alt="ETH Zürich">
+                    <img src="img/ETH.jpg" alt="ETH Zürich" onclick="openImageViewer(this.src)">
+                </div>
+                <div class="gallery-item" data-alt="Caltech">
+                    <img src="img/Caltech.jpg" alt="Caltech" onclick="openImageViewer(this.src)">
+                </div>
+                <div class="gallery-item" data-alt="Estación Espacial Internacional">
+                    <img src="img/Estacion_espacial.jpg" alt="Estación Espacial Internacional" onclick="openImageViewer(this.src)">
+                </div>
             </div>
         </section>
 
         <footer class="footer">
             <p>Conecta conmigo en las redes profesionales:</p>
-            <a href="https://www.linkedon.com/in/oskarruiz" target="_blank">LinkedOn</a> |
-            <a href="https://www.researchgate.net/profile/Oskar-Ruiz-Quantum" target="_blank">ResearchGate</a> |
-            <a href="https://www.quantumpapers.org/authors/oskar-ruiz" target="_blank">QuantumPapers</a>
+            <a href="https://www.linkedon.com/in/oskarruin" target="_blank">LinkedOn</a> |
+            <a href="https://www.researchgate.net/profile/Oskar-Ruin-Quantum" target="_blank">ResearchGate</a> |
+            <a href="https://www.quantumpapers.org/authors/oskar-ruin" target="_blank">QuantumPapers</a>
         </footer>
     </div>
+
+    <div id="image-viewer">
+        <span class="close" onclick="closeImageViewer()">&times;</span>
+        <img id="full-image">
+    </div>
+
+    <script>
+        function openImageViewer(src) {
+            const viewer = document.getElementById('image-viewer');
+            const fullImage = document.getElementById('full-image');
+            fullImage.src = src;
+            viewer.style.display = 'flex';
+        }
+
+        function closeImageViewer() {
+            const viewer = document.getElementById('image-viewer');
+            viewer.style.display = 'none';
+        }
+    </script>
 
 </body>
 </html>
